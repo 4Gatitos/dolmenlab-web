@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dolmen Lab · EEG32, open neurotech hardware</title>
-<meta name="description" content="Dolmen Lab designs EEG32, an open 32-channel EEG amplifier anyone can build, check and repair. Your signals go to your laptop, not to a cloud.">
+<title>Dolmen Lab · EEG32, an open 32-channel EEG</title>
+<meta name="description" content="EEG32 is a 32-channel EEG you can build yourself. We design it in Barcelona, and the data goes to your computer, with no accounts and no cloud.">
 <link rel="canonical" href="https://dolmenlab.eu/en/">
 <link rel="alternate" hreflang="es" href="https://dolmenlab.eu/">
 <link rel="alternate" hreflang="en" href="https://dolmenlab.eu/en/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Dolmen Lab · EEG32">
-<meta property="og:description" content="An open 32-channel EEG you build yourself. Your brain data stays with you.">
+<meta property="og:title" content="EEG32, by Dolmen Lab">
+<meta property="og:description" content="A 32-channel EEG you can build yourself. Your data stays on your computer.">
 <meta property="og:image" content="https://dolmenlab.eu/img/og.jpg">
 <meta property="og:url" content="https://dolmenlab.eu/en/">
 <link rel="stylesheet" href="../styles.css">
@@ -21,11 +21,11 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./"><img src="../img/dolmen.svg" alt="" width="34" height="25"><span>Dolmen <b>Lab</b></span></a>
+    <a class="brand" href="./"><img src="../img/dolmen.svg" alt="" width="36" height="26"><span>Dolmen <b>Lab</b></span></a>
     <nav class="main" aria-label="Main">
-      <a href="#eeg32">EEG32</a>
-      <a href="#principles">Principles</a>
-      <a href="#status">Status</a>
+      <a href="#board">The board</a>
+      <a href="#phantom">Phantom head</a>
+      <a href="#notebook">Notebook</a>
       <a href="#contact">Contact</a>
       <a class="lang" href="../" hreflang="es" lang="es">ES</a>
     </nav>
@@ -37,119 +37,148 @@
 <section class="hero">
   <div class="wrap">
     <div>
-      <p class="kicker">Open neurotechnology · Barcelona</p>
-      <h1>Read the brain without giving away your data.</h1>
-      <p class="lead">We design EEG32, a 32-channel EEG amplifier that anyone can build, check and repair. The signals go to your laptop, not to our cloud.</p>
-      <div class="actions">
-        <a class="btn primary" href="#eeg32">Meet EEG32</a>
-        <a class="btn ghost" href="#status">Where it stands</a>
-      </div>
+      <h1>EEG32 is a 32-channel EEG you can build yourself.</h1>
+      <p class="lead">It measures the brain's electrical activity and sends the signal to your computer over Wi-Fi or USB. You don't create an account and there's no cloud in the middle: the data stays with you.</p>
+      <p class="aside">We've been designing it in Barcelona since 3 December 2026. The pictures are renders of the design, because the first boards haven't been made yet.</p>
+      <p class="jump"><a href="#board">See inside the board</a><a href="#notebook">What we did each day</a></p>
     </div>
     <figure>
-      <div class="frame"><img src="../img/eeg32-montada.jpg" alt="EEG32 board, revision D, with four electrode connectors on top and the name DOLMEN on the edge" width="1600" height="1419"></div>
-      <figcaption>EEG32, revision D · design render</figcaption>
+      <img src="../img/eeg32-pico.jpg" alt="Green EEG32 board with four electrode connectors along the top and a Raspberry Pi Pico plugged into the middle" width="1500" height="1330">
+      <figcaption>Revision D, with the Raspberry Pi Pico in place</figcaption>
     </figure>
   </div>
 </section>
 
-<section class="block paper" id="eeg32">
+<section class="block" id="board">
   <div class="wrap">
-    <p class="label">The project</p>
-    <h2>EEG32</h2>
-    <p class="intro">A board that records the brain's electrical activity at research quality, made for small labs, schools, maker groups and people who need another way to use a computer.</p>
-    <div class="two">
-      <table class="specs">
-        <tr><th>Channels</th><td>32 (4 × ADS131M08)</td></tr>
-        <tr><th>Resolution</th><td>24 bit</td></tr>
-        <tr><th>Sampling</th><td>500 samples/s per channel</td></tr>
-        <tr><th>Contact</th><td>Impedance check on every electrode</td></tr>
-        <tr><th>Motion</th><td>6-axis IMU (LSM6DS3TR-C)</td></tr>
-        <tr><th>Link</th><td>Wi-Fi (Raspberry Pi Pico W) · USB-C with isolated data</td></tr>
-        <tr><th>Power</th><td>Single-cell LiPo, USB-C charging</td></tr>
-        <tr><th>Software</th><td>C firmware, Python capture</td></tr>
-      </table>
-      <div>
-        <h3>Built so you can trust it</h3>
-        <p>EEG32 comes with a <strong>phantom head</strong>: a board that injects known signals through known resistors. Anyone can check their build before it touches a person, without a lab.</p>
-        <p>The case is 3D printed and the radio sits in its own small box. All design files (KiCad), firmware, software, the case and the phantom will be released under open licences.</p>
-        <p class="note">Research prototype. EEG32 is not a medical device and is not for diagnosis. The battery is never charged while someone is connected.</p>
-      </div>
+    <h2>The board, part by part</h2>
+    <p class="sub">It's 100 × 116 mm. It goes in a 3D-printed case worn at the back of the head, close to the electrodes.</p>
+    <div class="map">
+      <figure class="board" style="margin:0">
+        <img src="../img/eeg32-mapa.jpg" alt="Top view of EEG32 with numbers on its main parts" width="1388" height="1568" loading="lazy">
+        <svg viewBox="0 0 1388 1568" aria-hidden="true">
+          <g><circle cx="205" cy="100" r="44"/><text x="205" y="100">1</text></g>
+          <g><circle cx="210" cy="625" r="44"/><text x="210" y="625">2</text></g>
+          <g><circle cx="330" cy="905" r="44"/><text x="330" y="905">3</text></g>
+          <g><circle cx="550" cy="1225" r="44"/><text x="550" y="1225">4</text></g>
+          <g><circle cx="200" cy="1185" r="44"/><text x="200" y="1185">5</text></g>
+          <g><circle cx="860" cy="1440" r="44"/><text x="860" y="1440">6</text></g>
+          <g><circle cx="560" cy="880" r="44"/><text x="560" y="880">7</text></g>
+        </svg>
+      </figure>
+      <ol class="parts">
+        <li><b>Four connectors, eight electrodes each</b><span>The first one also carries the reference and BIAS. Every input has protection and its own filter before it reaches the converter.</span></li>
+        <li><b>Four ADS131M08</b><span>The Texas Instruments converters that read the signal: 24 bits, 500 samples per second on every channel. One per connector.</span></li>
+        <li><b>The Raspberry Pi Pico W</b><span>It plugs in here. It reads the four converters, measures each electrode's impedance when you ask it to, and sends the data over Wi-Fi.</span></li>
+        <li><b>Motion sensor</b><span>An accelerometer with a gyroscope (LSM6DS3TR-C). When you move your head, the EEG picks it up too. With this sensor you can tell the two apart afterwards.</span></li>
+        <li><b>Battery and switch</b><span>A single-cell LiPo. The power switch is on the bottom edge.</span></li>
+        <li><b>USB-C and the CÀRREGA / DADES switch</b><span>Data always goes out through an isolator, kept apart from the person's side. In CÀRREGA (charge) the battery also charges, and nobody wears the board while it does. That rule is never broken.</span></li>
+        <li><b>The cat</b><span>It sleeps under the Pico. It doesn't do anything, but we like it.</span></li>
+      </ol>
     </div>
-    <div class="gallery">
-      <figure><div class="frame"><img src="../img/caja-completa.jpg" alt="3D-printed EEG32 case with the radio box on top" loading="lazy" width="1200" height="825"></div><figcaption>Printable case and radio box</figcaption></figure>
-      <figure><div class="frame"><img src="../img/caja-despiece.jpg" alt="Exploded view of the case: lid, board and base" loading="lazy" width="1040" height="1200"></div><figcaption>Exploded view: lid, board, base</figcaption></figure>
-      <figure><div class="frame"><img src="../img/fantasma.jpg" alt="EEG32 phantom head board with a Raspberry Pi Pico" loading="lazy" width="1200" height="798"></div><figcaption>Phantom head for testing</figcaption></figure>
+
+    <table class="specs">
+      <caption>What the design says and what we've measured</caption>
+      <thead><tr><th scope="col"></th><th scope="col">Design</th><th scope="col">Measured</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Channels</th><td>32</td><td class="todo">not built yet</td></tr>
+        <tr><th scope="row">Resolution and sampling</th><td>24 bits, 500 samples/s</td><td class="todo">not built yet</td></tr>
+        <tr><th scope="row">Input noise</th><td>target: under 2 µV RMS</td><td class="todo">not built yet</td></tr>
+        <tr><th scope="row">Electrode impedance</th><td>measured on every channel</td><td class="todo">tested in simulation only</td></tr>
+        <tr><th scope="row">Connection</th><td>Wi-Fi, or USB-C with isolated data</td><td class="todo">range not measured yet</td></tr>
+        <tr><th scope="row">Battery</th><td>single-cell LiPo, charges over USB-C</td><td class="todo">runtime not measured yet</td></tr>
+        <tr><th scope="row">Software</th><td>firmware in C, capture in Python</td><td>self-tests pass</td></tr>
+      </tbody>
+    </table>
+    <p class="note">EEG32 is a research prototype. It isn't a medical device and it can't diagnose anything.</p>
+
+    <div class="strip">
+      <figure><img src="../img/caja-completa.jpg" alt="EEG32 3D-printed case, closed" loading="lazy" width="1200" height="825"><figcaption>The case, closed</figcaption></figure>
+      <figure><img src="../img/caja-despiece.jpg" alt="Exploded view of the case: lid, board and base" loading="lazy" width="1040" height="1200"><figcaption>Lid, board and base</figcaption></figure>
     </div>
   </div>
 </section>
 
-<section class="block" id="principles">
-  <div class="wrap">
-    <p class="label">How we work</p>
-    <h2>Principles</h2>
-    <p class="intro">Brain data belongs to the people who produce it. Everything we build starts from that.</p>
-    <div class="cards">
-      <div class="card"><span class="num">01</span><h3>Open</h3><p>Schematics, boards, firmware and software published. Any PCB factory can make the board from the files, without buying anything from us.</p></div>
-      <div class="card"><span class="num">02</span><h3>Your data, on your laptop</h3><p>The signal goes straight to your computer. No accounts, no cloud, no servers of ours in between.</p></div>
-      <div class="card"><span class="num">03</span><h3>Real numbers</h3><p>We publish what we measure, also when it goes badly, and we check how much can be explained by eye and jaw muscles alone.</p></div>
+<section class="block paper">
+  <div class="wrap pair flip">
+    <figure><img src="../img/eeg32-dorso.jpg" alt="Back of the board: the dolmen with the sun, the word DOLMEN, a wave running through the delta, theta, alpha, beta and gamma bands, cat paw prints and the signature fet amb amor per 4 Gatitos" width="1255" height="808" loading="lazy"></figure>
+    <div>
+      <h2>On the back</h2>
+      <p>All the silkscreen is in Catalan. There's the dolmen with the sun rising between the stones, a head with the 10-20 electrode positions, and a wave that slows down and speeds up through the EEG bands, from delta to gamma.</p>
+      <p>Next to it there's a blank box to write each board's number by hand, and a trail of paw prints leading to the signature: «fet amb ♥ per 4 Gatitos» (made with love by 4 Gatitos).</p>
     </div>
   </div>
 </section>
 
-<section class="block paper" id="status">
-  <div class="wrap">
-    <div class="two">
-      <div>
-        <p class="label">December 2026</p>
-        <h2>Where it stands</h2>
-        <p>We started EEG32 at the beginning of December 2026. Every measurement will be published here as we get it.</p>
-      </div>
-      <ul class="status">
-        <li><span class="tag done">Done</span><span>Four complete design revisions in two weeks. KiCad reports zero electrical and design-rule errors.</span></li>
-        <li><span class="tag done">Done</span><span>Firmware and capture software pass self-tests that run without the board, including impedance measurement and the phantom analysis.</span></li>
-        <li><span class="tag done">Done</span><span>Production files ready and quoted at the factory.</span></li>
-        <li><span class="tag next">Next</span><span>Build the first three assembled boards and measure on the bench: input noise (target under 2 µV RMS), impedance accuracy, Wi-Fi range and battery life.</span></li>
-        <li><span class="tag next">Next</span><span>First application: moving a cursor and clicking by imagining hand movements, with the accuracy published.</span></li>
+<section class="block" id="phantom">
+  <div class="wrap pair">
+    <figure><img src="../img/fantasma-c.jpg" alt="Phantom head C seen from above, with four connectors, an ESP32-C3 SuperMini board and the mode legend" width="1100" height="1100" loading="lazy"></figure>
+    <div>
+      <h2>Before it goes on a head, it's tested on another board</h2>
+      <p>The phantom head plugs in where the electrodes would go and acts as a fake head: it feeds in signals we know, through resistors we also know. The capture program compares what arrives with what should arrive and tells you whether your build is right.</p>
+      <ul class="modes">
+        <li><b>1</b>10 Hz at 10 µV</li>
+        <li><b>2</b>7, 11, 13 and 17 Hz at once</li>
+        <li><b>3</b>silence, to see the noise floor</li>
+        <li><b>4</b>55 Hz common mode, to see how well it's rejected</li>
+      </ul>
+      <p>Hold BOOT for two seconds and it runs through all four modes by itself. The factory fits the small parts and you only solder the microcontroller and the connectors. About €25 in total.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block paper" id="notebook">
+  <div class="wrap narrow">
+    <h2>Notebook</h2>
+    <p class="sub">What has happened so far, day by day. We'll add every measurement as we get it.</p>
+    <ol class="log">
+      <li><time datetime="2026-12-03">3 Dec 2026</time><p>We start. First version with four ADS131M08 and a Raspberry Pi Pico.</p></li>
+      <li><time datetime="2026-12-12">12 Dec</time><p>Revision C. We add the motion sensor and a connector for a second sensor on the head. We also draw the case and the first phantom head.</p></li>
+      <li><time datetime="2026-12-13">13 Dec</time><p>Independent review of the whole design, from schematics to case. We fix what comes up and move the two sides further apart: 8 mm between the part that touches the person and the part that goes to the computer.</p></li>
+      <li><time datetime="2026-12-14">14 Dec</time><p>Wi-Fi moves onto the Pico W itself, so we need one module fewer.</p></li>
+      <li><time datetime="2026-12-16">16 Dec</time><p>Revision D. USB-C with isolated data, the CÀRREGA / DADES switch and the battery charger, all on the same board.</p></li>
+      <li><time datetime="2026-12-17">17 Dec</time><p>We swap the isolated converter, which cost €25 to €30 and had to be hand-soldered, for one at just over €1 that the factory fits. In exchange, the battery is never charged with someone connected.</p></li>
+      <li><time datetime="2026-12-19">19 Dec</time><p>Phantom head C, assembled by the factory and with an automatic test. All the silkscreen moves to Catalan, with drawings.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap cols">
+    <div>
+      <h2>What we don't know yet</h2>
+      <ul class="open">
+        <li>How much noise it really has. We want under 2 µV RMS, and we'll know once we measure the first boards.</li>
+        <li>How long the battery lasts, and how far the Wi-Fi reaches with the board inside its case.</li>
+        <li>Whether you can move a cursor by imagining moving your hand. It's the first thing we'll try, and we'll publish the hit rate even if it's low.</li>
+        <li>How much of what you see is brain, and how much is eye and jaw muscles.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Next</h2>
+      <ul class="next">
+        <li>Make the first three boards and measure them on the bench with the phantom head.</li>
+        <li>The cursor test, with the results published.</li>
+        <li>Publish the schematics, firmware, software and build guide under open licences, so any PCB factory can make it without going through us.</li>
+        <li>With a lab and ethics approval, record imagined-speech data in Spanish and Catalan. Each volunteer will decide whether and how their data is published.</li>
       </ul>
     </div>
   </div>
 </section>
 
-<section class="block" id="roadmap">
-  <div class="wrap">
-    <p class="label">2027</p>
-    <h2>Roadmap</h2>
-    <p class="intro">What we want to have done in the next twelve months.</p>
-    <ol class="road">
-      <li><b>Summer</b><p>Validated hardware released with a build guide and results against the phantom. First public cursor demo.</p></li>
-      <li><b>Autumn</b><p>Ethics approval with a partner lab. Board revision with on-board encryption.</p></li>
-      <li><b>Winter</b><p>Imagined-speech dataset in Spanish and Catalan, with 20–30 volunteers who decide how it is published.</p></li>
-      <li><b>Spring</b><p>Dataset, machine-readable consent file and open benchmark, with a report on what worked and what didn't.</p></li>
-    </ol>
-  </div>
-</section>
-
 <section class="block paper" id="about">
-  <div class="wrap two">
-    <div>
-      <p class="label">Who we are</p>
-      <h2>Dolmen Lab</h2>
-    </div>
-    <div>
-      <p>Dolmen Lab is the brand of Dolmen Core, S.L., a hardware company in Barcelona founded by Jan Sherzad Colet. We design electronics, firmware and 3D-printed parts, and we do it all in house: from schematic to assembled board.</p>
-      <p>The name comes from dolmens: a few well-placed stones that stand for thousands of years. That is how we want our work to be: simple, open and built to last.</p>
-    </div>
+  <div class="wrap narrow">
+    <h2>Who we are</h2>
+    <p>Dolmen Lab is the brand of Dolmen Core, S.L., a small company in Barcelona founded by Jan Sherzad Colet. We make the electronics, the firmware and the 3D-printed parts ourselves.</p>
+    <p>The name comes from dolmens: three or four well-placed stones that are still standing thousands of years later. We'd like to make things that simple, and that last.</p>
   </div>
 </section>
 
-<section class="block" id="contact">
-  <div class="wrap">
-    <p class="label">Contact</p>
-    <div class="contact">
-      <h2>Lab, school, association or investor?</h2>
-      <a class="mail" href="mailto:lafuixi@gmail.com">lafuixi@gmail.com</a>
-    </div>
-    <p class="intro" style="margin-top:12px">We are looking for partner labs, groups who want to build their own board, and people who want to try the interface.</p>
+<section class="block contact" id="contact">
+  <div class="wrap narrow">
+    <h2>Write to us</h2>
+    <a class="mail" href="mailto:lafuixi@gmail.com">lafuixi@gmail.com</a>
+    <p>We'd especially like to hear from you if you run a lab and want to try it, if you'd like to build one, or if using a computer with your hands is hard for you and you'd like to try the interface when it's ready.</p>
   </div>
 </section>
 
@@ -158,8 +187,8 @@
 <footer class="bottom">
   <div class="wrap">
     <span>© 2026 Dolmen Core, S.L. · Barcelona</span>
-    <span><a href="../aviso-legal.html">Legal notice and privacy (Spanish)</a> · This site uses no cookies</span>
-    <span class="sign">made by 4 Gatitos</span>
+    <span><a href="../aviso-legal.html" hreflang="es">Legal notice and privacy (in Spanish)</a> · This site uses no cookies</span>
+    <span class="sign">fet amb ♥ per 4 Gatitos</span>
   </div>
 </footer>
 </body>

@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dolmen Lab · EEG32, hardware abierto de neurotecnología</title>
-<meta name="description" content="Dolmen Lab diseña EEG32, un amplificador de EEG abierto de 32 canales que cualquiera puede fabricar, comprobar y reparar. Tus señales van a tu portátil, no a una nube.">
+<title>Dolmen Lab · EEG32, un EEG abierto de 32 canales</title>
+<meta name="description" content="La EEG32 es un electroencefalógrafo de 32 canales que te puedes montar. Lo diseñamos en Barcelona y los datos van a tu ordenador, sin cuentas ni nube.">
 <link rel="canonical" href="https://dolmenlab.eu/">
 <link rel="alternate" hreflang="es" href="https://dolmenlab.eu/">
 <link rel="alternate" hreflang="en" href="https://dolmenlab.eu/en/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Dolmen Lab · EEG32">
-<meta property="og:description" content="Un EEG abierto de 32 canales que construyes tú. Tus datos cerebrales se quedan contigo.">
+<meta property="og:title" content="EEG32, de Dolmen Lab">
+<meta property="og:description" content="Un EEG de 32 canales que te puedes montar. Los datos se quedan en tu ordenador.">
 <meta property="og:image" content="https://dolmenlab.eu/img/og.jpg">
 <meta property="og:url" content="https://dolmenlab.eu/">
 <link rel="stylesheet" href="styles.css">
@@ -21,11 +21,11 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./"><img src="img/dolmen.svg" alt="" width="34" height="25"><span>Dolmen <b>Lab</b></span></a>
+    <a class="brand" href="./"><img src="img/dolmen.svg" alt="" width="36" height="26"><span>Dolmen <b>Lab</b></span></a>
     <nav class="main" aria-label="Principal">
-      <a href="#eeg32">EEG32</a>
-      <a href="#principios">Principios</a>
-      <a href="#estado">Estado</a>
+      <a href="#placa">La placa</a>
+      <a href="#fantasma">Cabeza fantasma</a>
+      <a href="#cuaderno">Cuaderno</a>
       <a href="#contacto">Contacto</a>
       <a class="lang" href="en/" hreflang="en" lang="en">EN</a>
     </nav>
@@ -37,119 +37,148 @@
 <section class="hero">
   <div class="wrap">
     <div>
-      <p class="kicker">Neurotecnología abierta · Barcelona</p>
-      <h1>Leer el cerebro sin entregar tus datos.</h1>
-      <p class="lead">Diseñamos EEG32, un amplificador de EEG de 32 canales que cualquiera puede fabricar, comprobar y reparar. Las señales van a tu portátil, no a nuestra nube.</p>
-      <div class="actions">
-        <a class="btn primary" href="#eeg32">Conoce la EEG32</a>
-        <a class="btn ghost" href="#estado">Cómo va el proyecto</a>
-      </div>
+      <h1>La EEG32 es un electroencefalógrafo de 32 canales que te puedes montar.</h1>
+      <p class="lead">Mide la actividad eléctrica del cerebro y manda la señal a tu ordenador por Wi-Fi o por USB. No hace falta crear ninguna cuenta y no hay ninguna nube por medio: los datos se quedan contigo.</p>
+      <p class="aside">La diseñamos en Barcelona desde el 3 de diciembre de 2026. Las imágenes son renders del diseño, porque las primeras placas todavía no están fabricadas.</p>
+      <p class="jump"><a href="#placa">Ver la placa por dentro</a><a href="#cuaderno">Qué hemos hecho cada día</a></p>
     </div>
     <figure>
-      <div class="frame"><img src="img/eeg32-montada.jpg" alt="Placa EEG32 revisión D, con cuatro conectores de electrodos arriba y el nombre DOLMEN en el borde" width="1600" height="1419"></div>
-      <figcaption>EEG32, revisión D · render del diseño</figcaption>
+      <img src="img/eeg32-pico.jpg" alt="Placa EEG32 de color verde con cuatro conectores de electrodos arriba y una Raspberry Pi Pico enchufada en el centro" width="1500" height="1330">
+      <figcaption>Revisión D, con la Raspberry Pi Pico puesta</figcaption>
     </figure>
   </div>
 </section>
 
-<section class="block paper" id="eeg32">
+<section class="block" id="placa">
   <div class="wrap">
-    <p class="label">El proyecto</p>
-    <h2>EEG32</h2>
-    <p class="intro">Una placa para registrar la actividad eléctrica del cerebro con calidad de investigación, pensada para laboratorios pequeños, escuelas, grupos makers y personas que necesitan otra forma de usar un ordenador.</p>
-    <div class="two">
-      <table class="specs">
-        <tr><th>Canales</th><td>32 (4 × ADS131M08)</td></tr>
-        <tr><th>Resolución</th><td>24 bits</td></tr>
-        <tr><th>Muestreo</th><td>500 muestras/s por canal</td></tr>
-        <tr><th>Contacto</th><td>Medida de impedancia en cada electrodo</td></tr>
-        <tr><th>Movimiento</th><td>IMU de 6 ejes (LSM6DS3TR-C)</td></tr>
-        <tr><th>Conexión</th><td>Wi-Fi (Raspberry Pi Pico W) · USB-C con datos aislados</td></tr>
-        <tr><th>Energía</th><td>LiPo de una celda, carga por USB-C</td></tr>
-        <tr><th>Software</th><td>Firmware en C y captura en Python</td></tr>
-      </table>
-      <div>
-        <h3>Pensada para que puedas fiarte de ella</h3>
-        <p>La EEG32 viene con una <strong>cabeza fantasma</strong>: una placa que inyecta señales conocidas a través de resistencias conocidas. Así cualquiera puede comprobar su montaje antes de ponérselo a una persona, sin laboratorio.</p>
-        <p>La caja se imprime en 3D y lleva la radio aparte, en su propia cajita. Todo el diseño (KiCad), el firmware, el software, la caja y el fantasma se publicarán con licencias abiertas.</p>
-        <p class="note">Prototipo de investigación. La EEG32 no es un producto sanitario y no sirve para diagnosticar. La batería no se carga nunca con alguien conectado.</p>
-      </div>
+    <h2>La placa, pieza a pieza</h2>
+    <p class="sub">Mide 100 × 116 mm. Va en una caja impresa en 3D que se lleva en la parte de atrás de la cabeza, cerca de los electrodos.</p>
+    <div class="map">
+      <figure class="board" style="margin:0">
+        <img src="img/eeg32-mapa.jpg" alt="Vista desde arriba de la EEG32 con números sobre sus partes principales" width="1388" height="1568" loading="lazy">
+        <svg viewBox="0 0 1388 1568" aria-hidden="true">
+          <g><circle cx="205" cy="100" r="44"/><text x="205" y="100">1</text></g>
+          <g><circle cx="210" cy="625" r="44"/><text x="210" y="625">2</text></g>
+          <g><circle cx="330" cy="905" r="44"/><text x="330" y="905">3</text></g>
+          <g><circle cx="550" cy="1225" r="44"/><text x="550" y="1225">4</text></g>
+          <g><circle cx="200" cy="1185" r="44"/><text x="200" y="1185">5</text></g>
+          <g><circle cx="860" cy="1440" r="44"/><text x="860" y="1440">6</text></g>
+          <g><circle cx="560" cy="880" r="44"/><text x="560" y="880">7</text></g>
+        </svg>
+      </figure>
+      <ol class="parts">
+        <li><b>Cuatro conectores, ocho electrodos cada uno</b><span>El primero lleva además la referencia y el BIAS. Cada entrada tiene protección y su propio filtro antes de llegar al conversor.</span></li>
+        <li><b>Cuatro ADS131M08</b><span>Son los conversores de Texas Instruments que leen la señal: 24 bits, 500 muestras por segundo en cada canal. Hay uno por conector.</span></li>
+        <li><b>La Raspberry Pi Pico W</b><span>Va enchufada aquí. Lee los cuatro conversores, mide la impedancia de cada electrodo cuando se lo pides y envía los datos por Wi-Fi.</span></li>
+        <li><b>Sensor de movimiento</b><span>Un acelerómetro con giroscopio (LSM6DS3TR-C). Cuando mueves la cabeza, el EEG también lo nota. Con este sensor luego se puede separar una cosa de la otra.</span></li>
+        <li><b>Batería e interruptor</b><span>Una LiPo de una celda. El interruptor de encendido está en el borde de abajo.</span></li>
+        <li><b>USB-C con el interruptor CÀRREGA / DADES</b><span>Los datos salen siempre por un aislador, separados del lado de la persona. En CÀRREGA, además, se carga la batería, y mientras tanto la placa no se lleva puesta. Esa norma no se salta nunca.</span></li>
+        <li><b>El gato</b><span>Duerme debajo de la Pico. No hace nada, pero nos gusta.</span></li>
+      </ol>
     </div>
-    <div class="gallery">
-      <figure><div class="frame"><img src="img/caja-completa.jpg" alt="Caja de la EEG32 impresa en 3D con la cajita de la radio encima" loading="lazy" width="1200" height="825"></div><figcaption>Caja imprimible y cajita de radio</figcaption></figure>
-      <figure><div class="frame"><img src="img/caja-despiece.jpg" alt="Despiece de la caja: tapa, placa y base" loading="lazy" width="1040" height="1200"></div><figcaption>Despiece: tapa, placa y base</figcaption></figure>
-      <figure><div class="frame"><img src="img/fantasma.jpg" alt="Placa cabeza fantasma de la EEG32 con una Raspberry Pi Pico" loading="lazy" width="1200" height="798"></div><figcaption>Cabeza fantasma para pruebas</figcaption></figure>
+
+    <table class="specs">
+      <caption>Lo que dice el diseño y lo que hemos medido</caption>
+      <thead><tr><th scope="col"></th><th scope="col">Diseño</th><th scope="col">Medido</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Canales</th><td>32</td><td class="todo">falta fabricarla</td></tr>
+        <tr><th scope="row">Resolución y muestreo</th><td>24 bits, 500 muestras/s</td><td class="todo">falta fabricarla</td></tr>
+        <tr><th scope="row">Ruido de entrada</th><td>objetivo: menos de 2 µV RMS</td><td class="todo">falta fabricarla</td></tr>
+        <tr><th scope="row">Impedancia de los electrodos</th><td>medida en cada canal</td><td class="todo">probada solo en simulación</td></tr>
+        <tr><th scope="row">Conexión</th><td>Wi-Fi o USB-C con datos aislados</td><td class="todo">falta medir el alcance</td></tr>
+        <tr><th scope="row">Batería</th><td>LiPo de una celda, carga por USB-C</td><td class="todo">falta medir cuánto dura</td></tr>
+        <tr><th scope="row">Software</th><td>firmware en C, captura en Python</td><td>las autopruebas pasan</td></tr>
+      </tbody>
+    </table>
+    <p class="note">La EEG32 es un prototipo de investigación. No es un producto sanitario ni sirve para diagnosticar nada.</p>
+
+    <div class="strip">
+      <figure><img src="img/caja-completa.jpg" alt="Caja de la EEG32 impresa en 3D, cerrada" loading="lazy" width="1200" height="825"><figcaption>La caja cerrada</figcaption></figure>
+      <figure><img src="img/caja-despiece.jpg" alt="Despiece de la caja: tapa, placa y base" loading="lazy" width="1040" height="1200"><figcaption>Tapa, placa y base</figcaption></figure>
     </div>
   </div>
 </section>
 
-<section class="block" id="principios">
-  <div class="wrap">
-    <p class="label">Cómo trabajamos</p>
-    <h2>Principios</h2>
-    <p class="intro">Los datos del cerebro son de las personas que los producen. Lo construimos todo alrededor de esa idea.</p>
-    <div class="cards">
-      <div class="card"><span class="num">01</span><h3>Abierto</h3><p>Esquemas, placas, firmware y software publicados. Cualquier fábrica de PCB puede hacer la placa con los archivos, sin comprarnos nada.</p></div>
-      <div class="card"><span class="num">02</span><h3>Tus datos, en tu portátil</h3><p>La señal va directa a tu ordenador. Ni cuentas, ni nube, ni servidores nuestros por medio.</p></div>
-      <div class="card"><span class="num">03</span><h3>Cifras de verdad</h3><p>Publicamos lo que medimos, también cuando sale mal, y comprobamos cuánto se explica solo con los músculos de ojos y mandíbula.</p></div>
+<section class="block paper">
+  <div class="wrap pair flip">
+    <figure><img src="img/eeg32-dorso.jpg" alt="Parte de atrás de la placa: el dolmen con el sol, la palabra DOLMEN, una onda que pasa por las bandas delta, theta, alfa, beta y gamma, huellas de gato y la firma fet amb amor per 4 Gatitos" width="1255" height="808" loading="lazy"></figure>
+    <div>
+      <h2>Por detrás</h2>
+      <p>Toda la serigrafía está en catalán. Lleva el dolmen con el sol saliendo entre las piedras, una cabeza con los electrodos del sistema 10-20 y una onda que va frenando y acelerando por las bandas del EEG, de delta a gamma.</p>
+      <p>Al lado hay un recuadro en blanco para escribir el número de cada placa a mano, y unas huellas que se van hasta la firma: «fet amb ♥ per 4 Gatitos».</p>
     </div>
   </div>
 </section>
 
-<section class="block paper" id="estado">
-  <div class="wrap">
-    <div class="two">
-      <div>
-        <p class="label">Diciembre de 2026</p>
-        <h2>Dónde estamos</h2>
-        <p>Empezamos la EEG32 a principios de diciembre de 2026. Aquí publicaremos cada medida a medida que la tengamos.</p>
-      </div>
-      <ul class="status">
-        <li><span class="tag done">Hecho</span><span>Cuatro revisiones completas del diseño en dos semanas. KiCad da cero errores eléctricos y de diseño.</span></li>
-        <li><span class="tag done">Hecho</span><span>El firmware y el software de captura pasan autopruebas que funcionan sin la placa, incluida la medida de impedancia y el análisis del fantasma.</span></li>
-        <li><span class="tag done">Hecho</span><span>Archivos de producción listos y presupuestados en fábrica.</span></li>
-        <li><span class="tag next">Siguiente</span><span>Fabricar las tres primeras placas montadas y medir en banco: ruido de entrada (objetivo, menos de 2 µV RMS), precisión de la impedancia, alcance del Wi-Fi y autonomía.</span></li>
-        <li><span class="tag next">Siguiente</span><span>Primera aplicación: mover un cursor y hacer clic imaginando movimientos de la mano, con el acierto publicado.</span></li>
+<section class="block" id="fantasma">
+  <div class="wrap pair">
+    <figure><img src="img/fantasma-c.jpg" alt="Cabeza fantasma C vista desde arriba, con cuatro conectores, una placa ESP32-C3 SuperMini y la leyenda de los modos" width="1100" height="1100" loading="lazy"></figure>
+    <div>
+      <h2>Antes de ponerla en una cabeza, se prueba con otra placa</h2>
+      <p>La cabeza fantasma se conecta en lugar de los electrodos y hace de cabeza falsa: mete señales que ya conocemos a través de resistencias que también conocemos. El programa de captura compara lo que recibe con lo que debería recibir y te dice si el montaje está bien.</p>
+      <ul class="modes">
+        <li><b>1</b>10 Hz de 10 µV</li>
+        <li><b>2</b>7, 11, 13 y 17 Hz a la vez</li>
+        <li><b>3</b>silencio, para ver el ruido de fondo</li>
+        <li><b>4</b>55 Hz en modo común, para ver cuánto lo rechaza</li>
+      </ul>
+      <p>Si mantienes pulsado BOOT dos segundos, pasa ella sola por los cuatro modos. La fábrica monta las piezas pequeñas y tú solo sueldas el microcontrolador y los conectores. En total, unos 25 €.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block paper" id="cuaderno">
+  <div class="wrap narrow">
+    <h2>Cuaderno</h2>
+    <p class="sub">Lo que ha pasado hasta ahora, día a día. Iremos añadiendo cada medida cuando la tengamos.</p>
+    <ol class="log">
+      <li><time datetime="2026-12-03">3 dic 2026</time><p>Empezamos. Primera versión con cuatro ADS131M08 y una Raspberry Pi Pico.</p></li>
+      <li><time datetime="2026-12-12">12 dic</time><p>Revisión C. Añadimos el sensor de movimiento y un conector para poner otro sensor en la cabeza. También dibujamos la caja y la primera cabeza fantasma.</p></li>
+      <li><time datetime="2026-12-13">13 dic</time><p>Revisión independiente del diseño entero, de los esquemas a la caja. Corregimos lo que sale y separamos más los dos lados: 8 mm entre la parte que toca a la persona y la que va al ordenador.</p></li>
+      <li><time datetime="2026-12-14">14 dic</time><p>La Wi-Fi pasa a la propia Pico W y nos ahorramos un módulo.</p></li>
+      <li><time datetime="2026-12-16">16 dic</time><p>Revisión D. USB-C con los datos aislados, el interruptor CÀRREGA / DADES y el cargador de la batería en la misma placa.</p></li>
+      <li><time datetime="2026-12-17">17 dic</time><p>Cambiamos el convertidor aislado, que costaba entre 25 y 30 € y había que soldar a mano, por uno de poco más de 1 € que monta la fábrica. A cambio, la batería no se carga nunca con alguien conectado.</p></li>
+      <li><time datetime="2026-12-19">19 dic</time><p>Cabeza fantasma C, montada por la fábrica y con prueba automática. Pasamos toda la serigrafía al catalán y le ponemos dibujos.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap cols">
+    <div>
+      <h2>Lo que todavía no sabemos</h2>
+      <ul class="open">
+        <li>Cuánto ruido tiene de verdad. Queremos menos de 2 µV RMS, y lo sabremos cuando midamos las primeras placas.</li>
+        <li>Cuánto dura la batería y hasta dónde llega la Wi-Fi con la placa dentro de la caja.</li>
+        <li>Si se puede mover un cursor imaginando que mueves la mano. Es lo primero que vamos a probar, y publicaremos el porcentaje de aciertos aunque salga bajo.</li>
+        <li>Cuánto de lo que se ve es cerebro y cuánto son los músculos de los ojos y la mandíbula.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Lo siguiente</h2>
+      <ul class="next">
+        <li>Fabricar las tres primeras placas y medirlas en banco con la cabeza fantasma.</li>
+        <li>La prueba del cursor, con los resultados publicados.</li>
+        <li>Publicar los esquemas, el firmware, el software y la guía de montaje con licencias abiertas, para que cualquier fábrica de placas pueda hacerla sin pasar por nosotros.</li>
+        <li>Con un laboratorio y con aprobación ética, grabar datos de habla imaginada en castellano y catalán. Cada voluntario decidirá si sus datos se publican y cómo.</li>
       </ul>
     </div>
   </div>
 </section>
 
-<section class="block" id="ruta">
-  <div class="wrap">
-    <p class="label">2027</p>
-    <h2>Hoja de ruta</h2>
-    <p class="intro">Lo que queremos tener hecho en los próximos doce meses.</p>
-    <ol class="road">
-      <li><b>Verano</b><p>Hardware validado y publicado, con guía de montaje y resultados frente al fantasma. Primera demostración pública del cursor.</p></li>
-      <li><b>Otoño</b><p>Aprobación ética con un laboratorio socio. Revisión de la placa con cifrado integrado.</p></li>
-      <li><b>Invierno</b><p>Conjunto de datos de habla imaginada en castellano y catalán, con 20–30 voluntarios que deciden cómo se publica.</p></li>
-      <li><b>Primavera</b><p>Datos, archivo de consentimiento legible por máquina y prueba comparativa abierta, con un informe de lo que funcionó y lo que no.</p></li>
-    </ol>
-  </div>
-</section>
-
 <section class="block paper" id="nosotros">
-  <div class="wrap two">
-    <div>
-      <p class="label">Quiénes somos</p>
-      <h2>Dolmen Lab</h2>
-    </div>
-    <div>
-      <p>Dolmen Lab es la marca de Dolmen Core, S.L., una empresa de hardware de Barcelona fundada por Jan Sherzad Colet. Diseñamos electrónica, firmware y piezas impresas en 3D, y lo hacemos todo en casa: del esquema a la placa montada.</p>
-      <p>El nombre viene de los dólmenes: unas pocas piedras bien puestas que aguantan miles de años. Así queremos que sea lo que hacemos: sencillo, abierto y hecho para durar.</p>
-    </div>
+  <div class="wrap narrow">
+    <h2>Quiénes somos</h2>
+    <p>Dolmen Lab es la marca de Dolmen Core, S.L., una empresa pequeña de Barcelona que fundó Jan Sherzad Colet. La electrónica, el firmware y las piezas impresas en 3D las hacemos nosotros.</p>
+    <p>El nombre viene de los dólmenes: tres o cuatro piedras bien puestas que siguen en pie miles de años después. Nos gustaría hacer cosas así de sencillas y que duren.</p>
   </div>
 </section>
 
-<section class="block" id="contacto">
-  <div class="wrap">
-    <p class="label">Contacto</p>
-    <div class="contact">
-      <h2>¿Laboratorio, escuela, asociación o inversor?</h2>
-      <a class="mail" href="mailto:lafuixi@gmail.com">lafuixi@gmail.com</a>
-    </div>
-    <p class="intro" style="margin-top:12px">Buscamos laboratorios socios, grupos que quieran montar su propia placa y personas que quieran probar la interfaz.</p>
+<section class="block contact" id="contacto">
+  <div class="wrap narrow">
+    <h2>Escríbenos</h2>
+    <a class="mail" href="mailto:lafuixi@gmail.com">lafuixi@gmail.com</a>
+    <p>Nos interesa sobre todo si tienes un laboratorio y te gustaría probarla, si quieres montarte una, o si te cuesta usar el ordenador con las manos y te gustaría probar la interfaz cuando esté lista.</p>
   </div>
 </section>
 
@@ -159,7 +188,7 @@
   <div class="wrap">
     <span>© 2026 Dolmen Core, S.L. · Barcelona</span>
     <span><a href="aviso-legal.html">Aviso legal y privacidad</a> · Esta web no usa cookies</span>
-    <span class="sign">hecho por 4 Gatitos</span>
+    <span class="sign">fet amb ♥ per 4 Gatitos</span>
   </div>
 </footer>
 </body>
