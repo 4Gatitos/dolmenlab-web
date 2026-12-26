@@ -39,7 +39,7 @@
     <div>
       <h1>EEG32 is a 32-channel EEG you can build yourself.</h1>
       <p class="lead">It measures the brain's electrical activity and sends the signal to your computer over Wi-Fi or USB. You don't create an account and there's no cloud in the middle: the data stays with you.</p>
-      <p class="aside">We've been designing it in Barcelona since 3 December 2026. The pictures are renders of the design, because the first boards haven't been made yet.</p>
+      <p class="aside">We've been designing it in Barcelona since 3 December 2026. The first three boards have been at the factory since the 25th. Until they arrive, the pictures are renders of the design.</p>
       <p class="jump"><a href="#board">See inside the board</a><a href="#notebook">What we did each day</a></p>
     </div>
     <figure>
@@ -62,8 +62,8 @@
           <g><circle cx="330" cy="905" r="44"/><text x="330" y="905">3</text></g>
           <g><circle cx="550" cy="1225" r="44"/><text x="550" y="1225">4</text></g>
           <g><circle cx="200" cy="1185" r="44"/><text x="200" y="1185">5</text></g>
-          <g><circle cx="860" cy="1440" r="44"/><text x="860" y="1440">6</text></g>
-          <g><circle cx="560" cy="880" r="44"/><text x="560" y="880">7</text></g>
+          <g><circle cx="1270" cy="1504" r="44"/><text x="1270" y="1504">6</text></g>
+          <g><circle cx="735" cy="938" r="44"/><text x="735" y="938">7</text></g>
         </svg>
       </figure>
       <ol class="parts">
@@ -71,7 +71,7 @@
         <li><b>Four ADS131M08</b><span>The Texas Instruments converters that read the signal: 24 bits, 500 samples per second on every channel. One per connector.</span></li>
         <li><b>The Raspberry Pi Pico W</b><span>It plugs in here. It reads the four converters, measures each electrode's impedance when you ask it to, and sends the data over Wi-Fi.</span></li>
         <li><b>Motion sensor</b><span>An accelerometer with a gyroscope (LSM6DS3TR-C). When you move your head, the EEG picks it up too. With this sensor you can tell the two apart afterwards.</span></li>
-        <li><b>Battery and switch</b><span>A single-cell LiPo. The power switch is on the bottom edge.</span></li>
+        <li><b>Battery and switch</b><span>One 18650 cell in a holder, with a circuit that protects it. The board says «LiPo 1S» because that was the plan until Christmas. The power switch is on the bottom edge.</span></li>
         <li><b>USB-C and the CÀRREGA / DADES switch</b><span>Data always goes out through an isolator, kept apart from the person's side. In CÀRREGA (charge) the battery also charges, and nobody wears the board while it does. That rule is never broken.</span></li>
         <li><b>The cat</b><span>It sleeps under the Pico. It doesn't do anything, but we like it.</span></li>
       </ol>
@@ -81,31 +81,31 @@
       <caption>What the design says and what we've measured</caption>
       <thead><tr><th scope="col"></th><th scope="col">Design</th><th scope="col">Measured</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Channels</th><td>32</td><td class="todo">not built yet</td></tr>
-        <tr><th scope="row">Resolution and sampling</th><td>24 bits, 500 samples/s</td><td class="todo">not built yet</td></tr>
-        <tr><th scope="row">Input noise</th><td>target: under 2 µV RMS</td><td class="todo">not built yet</td></tr>
+        <tr><th scope="row">Channels</th><td>32</td><td class="todo">boards at the factory</td></tr>
+        <tr><th scope="row">Resolution and sampling</th><td>24 bits, 500 samples/s</td><td class="todo">boards at the factory</td></tr>
+        <tr><th scope="row">Input noise</th><td>target: under 2 µV RMS</td><td class="todo">boards at the factory</td></tr>
         <tr><th scope="row">Electrode impedance</th><td>measured on every channel</td><td class="todo">tested in simulation only</td></tr>
         <tr><th scope="row">Connection</th><td>Wi-Fi, or USB-C with isolated data</td><td class="todo">range not measured yet</td></tr>
-        <tr><th scope="row">Battery</th><td>single-cell LiPo, charges over USB-C</td><td class="todo">runtime not measured yet</td></tr>
+        <tr><th scope="row">Battery</th><td>one 18650 cell, charges over USB-C</td><td class="todo">runtime not measured yet</td></tr>
         <tr><th scope="row">Software</th><td>firmware in C, capture in Python</td><td>self-tests pass</td></tr>
       </tbody>
     </table>
     <p class="note">EEG32 is a research prototype. It isn't a medical device and it can't diagnose anything.</p>
 
     <div class="strip">
-      <figure><img src="../img/caja-completa.jpg" alt="EEG32 3D-printed case, closed" loading="lazy" width="1200" height="825"><figcaption>The case, closed</figcaption></figure>
-      <figure><img src="../img/caja-despiece.jpg" alt="Exploded view of the case: lid, board and base" loading="lazy" width="1040" height="1200"><figcaption>Lid, board and base</figcaption></figure>
+      <figure><img src="../img/caja-completa.jpg" alt="EEG32 3D-printed case, closed, with the 18650 cell in its holder on top of the lid" loading="lazy" width="1200" height="900"><figcaption>The case, closed, with the battery on top</figcaption></figure>
+      <figure><img src="../img/caja-despiece.jpg" alt="Exploded view of the case: lid, board and base" loading="lazy" width="1000" height="750"><figcaption>Lid, board and base</figcaption></figure>
     </div>
   </div>
 </section>
 
 <section class="block paper">
   <div class="wrap pair flip">
-    <figure><img src="../img/eeg32-dorso.jpg" alt="Back of the board: the dolmen with the sun, the word DOLMEN, a wave running through the delta, theta, alpha, beta and gamma bands, cat paw prints and the signature fet amb amor per 4 Gatitos" width="1255" height="808" loading="lazy"></figure>
+    <figure><img src="../img/eeg32-dorso.jpg" alt="Back of the board: the dolmen with the sun, the word DOLMEN with a cat sitting on the N, a wave running through the delta, theta, alpha, beta and gamma bands, cat paw prints and the 4 Gatitos signature" width="1255" height="742" loading="lazy"></figure>
     <div>
       <h2>On the back</h2>
-      <p>All the silkscreen is in Catalan. There's the dolmen with the sun rising between the stones, a head with the 10-20 electrode positions, and a wave that slows down and speeds up through the EEG bands, from delta to gamma.</p>
-      <p>Next to it there's a blank box to write each board's number by hand, and a trail of paw prints leading to the signature: «fet amb ♥ per 4 Gatitos» (made with love by 4 Gatitos).</p>
+      <p>All the silkscreen is in Catalan. There's the dolmen with the sun rising between the stones, a head with the 10-20 electrode positions, and a wave that slows down and speeds up through the EEG bands, from delta to gamma, until it ends in a ball of yarn.</p>
+      <p>Under the dolmen there's a table with what to measure at each test point. On the other side there's a blank box to write each board's number by hand, and a trail of paw prints leading to the signature: four cats and «4 Gatitos» (4 kittens). The fifth cat is sitting on the N of DOLMEN.</p>
     </div>
   </div>
 </section>
@@ -122,7 +122,7 @@
         <li><b>3</b>silence, to see the noise floor</li>
         <li><b>4</b>55 Hz common mode, to see how well it's rejected</li>
       </ul>
-      <p>Hold BOOT for two seconds and it runs through all four modes by itself. The factory fits the small parts and you only solder the microcontroller and the connectors. About €25 in total.</p>
+      <p>Hold BOOT for two seconds and it runs through all four modes by itself. The factory fits the small parts and you only solder the microcontroller and the connectors. It costs us about €42 in total, including shipping, taxes and cables.</p>
     </div>
   </div>
 </section>
@@ -139,6 +139,10 @@
       <li><time datetime="2026-12-16">16 Dec</time><p>Revision D. USB-C with isolated data, the CÀRREGA / DADES switch and the battery charger, all on the same board.</p></li>
       <li><time datetime="2026-12-17">17 Dec</time><p>We swap the isolated converter, which cost €25 to €30 and had to be hand-soldered, for one at just over €1 that the factory fits. In exchange, the battery is never charged with someone connected.</p></li>
       <li><time datetime="2026-12-19">19 Dec</time><p>Phantom head C, assembled by the factory and with an automatic test. All the silkscreen moves to Catalan, with drawings.</p></li>
+      <li><time datetime="2026-12-22">22 Dec</time><p>We go over the whole design before ordering it. We widen the power tracks and lower the battery charge to 147&nbsp;mA, to stay within what the switch can take.</p></li>
+      <li><time datetime="2026-12-23">23 Dec</time><p>A program for the imagined-speech sessions. It shows each word full screen and marks in the recording when it appeared. So far we've only tried it with a simulated board.</p></li>
+      <li><time datetime="2026-12-25">25 Dec</time><p>We order the first three boards and the phantom head. We also swap the LiPo for an 18650 cell: it weighs more than twice as much, but by our estimate it lasts 12 to 17 hours instead of 8 to 11.</p></li>
+      <li><time datetime="2026-12-26">26 Dec</time><p>We buy a hundred cup electrodes, enough for three people. The boards and the electrodes should arrive in January.</p></li>
     </ol>
   </div>
 </section>
@@ -157,7 +161,7 @@
     <div>
       <h2>Next</h2>
       <ul class="next">
-        <li>Make the first three boards and measure them on the bench with the phantom head.</li>
+        <li>Measure the first three boards on the bench with the phantom head, as soon as they arrive.</li>
         <li>The cursor test, with the results published.</li>
         <li>Publish the schematics, firmware, software and build guide under open licences, so any PCB factory can make it without going through us.</li>
         <li>With a lab and ethics approval, record imagined-speech data in Spanish and Catalan. Each volunteer will decide whether and how their data is published.</li>
@@ -188,7 +192,7 @@
   <div class="wrap">
     <span>© 2026 Dolmen Core, S.L. · Barcelona</span>
     <span><a href="../aviso-legal.html" hreflang="es">Legal notice and privacy (in Spanish)</a> · This site uses no cookies</span>
-    <span class="sign">fet amb ♥ per 4 Gatitos</span>
+    <span class="sign">4 Gatitos</span>
   </div>
 </footer>
 </body>

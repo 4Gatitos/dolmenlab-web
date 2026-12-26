@@ -39,7 +39,7 @@
     <div>
       <h1>La EEG32 es un electroencefalógrafo de 32 canales que te puedes montar.</h1>
       <p class="lead">Mide la actividad eléctrica del cerebro y manda la señal a tu ordenador por Wi-Fi o por USB. No hace falta crear ninguna cuenta y no hay ninguna nube por medio: los datos se quedan contigo.</p>
-      <p class="aside">La diseñamos en Barcelona desde el 3 de diciembre de 2026. Las imágenes son renders del diseño, porque las primeras placas todavía no están fabricadas.</p>
+      <p class="aside">La diseñamos en Barcelona desde el 3 de diciembre de 2026. Las tres primeras placas están en fábrica desde el día 25. Hasta que lleguen, las imágenes son renders del diseño.</p>
       <p class="jump"><a href="#placa">Ver la placa por dentro</a><a href="#cuaderno">Qué hemos hecho cada día</a></p>
     </div>
     <figure>
@@ -62,8 +62,8 @@
           <g><circle cx="330" cy="905" r="44"/><text x="330" y="905">3</text></g>
           <g><circle cx="550" cy="1225" r="44"/><text x="550" y="1225">4</text></g>
           <g><circle cx="200" cy="1185" r="44"/><text x="200" y="1185">5</text></g>
-          <g><circle cx="860" cy="1440" r="44"/><text x="860" y="1440">6</text></g>
-          <g><circle cx="560" cy="880" r="44"/><text x="560" y="880">7</text></g>
+          <g><circle cx="1270" cy="1504" r="44"/><text x="1270" y="1504">6</text></g>
+          <g><circle cx="735" cy="938" r="44"/><text x="735" y="938">7</text></g>
         </svg>
       </figure>
       <ol class="parts">
@@ -71,7 +71,7 @@
         <li><b>Cuatro ADS131M08</b><span>Son los conversores de Texas Instruments que leen la señal: 24 bits, 500 muestras por segundo en cada canal. Hay uno por conector.</span></li>
         <li><b>La Raspberry Pi Pico W</b><span>Va enchufada aquí. Lee los cuatro conversores, mide la impedancia de cada electrodo cuando se lo pides y envía los datos por Wi-Fi.</span></li>
         <li><b>Sensor de movimiento</b><span>Un acelerómetro con giroscopio (LSM6DS3TR-C). Cuando mueves la cabeza, el EEG también lo nota. Con este sensor luego se puede separar una cosa de la otra.</span></li>
-        <li><b>Batería e interruptor</b><span>Una LiPo de una celda. El interruptor de encendido está en el borde de abajo.</span></li>
+        <li><b>Batería e interruptor</b><span>Una celda 18650 en su portapilas, con un circuito que la protege. En la placa pone «LiPo 1S» porque esa era la idea hasta Navidad. El interruptor de encendido está en el borde de abajo.</span></li>
         <li><b>USB-C con el interruptor CÀRREGA / DADES</b><span>Los datos salen siempre por un aislador, separados del lado de la persona. En CÀRREGA, además, se carga la batería, y mientras tanto la placa no se lleva puesta. Esa norma no se salta nunca.</span></li>
         <li><b>El gato</b><span>Duerme debajo de la Pico. No hace nada, pero nos gusta.</span></li>
       </ol>
@@ -81,31 +81,31 @@
       <caption>Lo que dice el diseño y lo que hemos medido</caption>
       <thead><tr><th scope="col"></th><th scope="col">Diseño</th><th scope="col">Medido</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Canales</th><td>32</td><td class="todo">falta fabricarla</td></tr>
-        <tr><th scope="row">Resolución y muestreo</th><td>24 bits, 500 muestras/s</td><td class="todo">falta fabricarla</td></tr>
-        <tr><th scope="row">Ruido de entrada</th><td>objetivo: menos de 2 µV RMS</td><td class="todo">falta fabricarla</td></tr>
+        <tr><th scope="row">Canales</th><td>32</td><td class="todo">placas en fábrica</td></tr>
+        <tr><th scope="row">Resolución y muestreo</th><td>24 bits, 500 muestras/s</td><td class="todo">placas en fábrica</td></tr>
+        <tr><th scope="row">Ruido de entrada</th><td>objetivo: menos de 2 µV RMS</td><td class="todo">placas en fábrica</td></tr>
         <tr><th scope="row">Impedancia de los electrodos</th><td>medida en cada canal</td><td class="todo">probada solo en simulación</td></tr>
         <tr><th scope="row">Conexión</th><td>Wi-Fi o USB-C con datos aislados</td><td class="todo">falta medir el alcance</td></tr>
-        <tr><th scope="row">Batería</th><td>LiPo de una celda, carga por USB-C</td><td class="todo">falta medir cuánto dura</td></tr>
+        <tr><th scope="row">Batería</th><td>una celda 18650, carga por USB-C</td><td class="todo">falta medir cuánto dura</td></tr>
         <tr><th scope="row">Software</th><td>firmware en C, captura en Python</td><td>las autopruebas pasan</td></tr>
       </tbody>
     </table>
     <p class="note">La EEG32 es un prototipo de investigación. No es un producto sanitario ni sirve para diagnosticar nada.</p>
 
     <div class="strip">
-      <figure><img src="img/caja-completa.jpg" alt="Caja de la EEG32 impresa en 3D, cerrada" loading="lazy" width="1200" height="825"><figcaption>La caja cerrada</figcaption></figure>
-      <figure><img src="img/caja-despiece.jpg" alt="Despiece de la caja: tapa, placa y base" loading="lazy" width="1040" height="1200"><figcaption>Tapa, placa y base</figcaption></figure>
+      <figure><img src="img/caja-completa.jpg" alt="Caja de la EEG32 impresa en 3D, cerrada, con la celda 18650 en su portapilas encima de la tapa" loading="lazy" width="1200" height="900"><figcaption>La caja cerrada, con la batería encima</figcaption></figure>
+      <figure><img src="img/caja-despiece.jpg" alt="Despiece de la caja: tapa, placa y base" loading="lazy" width="1000" height="750"><figcaption>Tapa, placa y base</figcaption></figure>
     </div>
   </div>
 </section>
 
 <section class="block paper">
   <div class="wrap pair flip">
-    <figure><img src="img/eeg32-dorso.jpg" alt="Parte de atrás de la placa: el dolmen con el sol, la palabra DOLMEN, una onda que pasa por las bandas delta, theta, alfa, beta y gamma, huellas de gato y la firma fet amb amor per 4 Gatitos" width="1255" height="808" loading="lazy"></figure>
+    <figure><img src="img/eeg32-dorso.jpg" alt="Parte de atrás de la placa: el dolmen con el sol, la palabra DOLMEN con un gato sentado en la N, una onda que pasa por las bandas delta, theta, alfa, beta y gamma, huellas de gato y la firma de los 4 Gatitos" width="1255" height="742" loading="lazy"></figure>
     <div>
       <h2>Por detrás</h2>
-      <p>Toda la serigrafía está en catalán. Lleva el dolmen con el sol saliendo entre las piedras, una cabeza con los electrodos del sistema 10-20 y una onda que va frenando y acelerando por las bandas del EEG, de delta a gamma.</p>
-      <p>Al lado hay un recuadro en blanco para escribir el número de cada placa a mano, y unas huellas que se van hasta la firma: «fet amb ♥ per 4 Gatitos».</p>
+      <p>Toda la serigrafía está en catalán. Lleva el dolmen con el sol saliendo entre las piedras, una cabeza con los electrodos del sistema 10-20 y una onda que va frenando y acelerando por las bandas del EEG, de delta a gamma, hasta que acaba en un ovillo.</p>
+      <p>Debajo del dolmen hay una tabla con lo que hay que medir en cada punto de prueba. Al otro lado, un recuadro en blanco para escribir el número de cada placa a mano, y unas huellas que se van hasta la firma: cuatro gatos y «4 Gatitos». El quinto gato está sentado en la N de DOLMEN.</p>
     </div>
   </div>
 </section>
@@ -122,7 +122,7 @@
         <li><b>3</b>silencio, para ver el ruido de fondo</li>
         <li><b>4</b>55 Hz en modo común, para ver cuánto lo rechaza</li>
       </ul>
-      <p>Si mantienes pulsado BOOT dos segundos, pasa ella sola por los cuatro modos. La fábrica monta las piezas pequeñas y tú solo sueldas el microcontrolador y los conectores. En total, unos 25 €.</p>
+      <p>Si mantienes pulsado BOOT dos segundos, pasa ella sola por los cuatro modos. La fábrica monta las piezas pequeñas y tú solo sueldas el microcontrolador y los conectores. En total nos sale por unos 42 €, con el envío, los impuestos y los cables.</p>
     </div>
   </div>
 </section>
@@ -139,6 +139,10 @@
       <li><time datetime="2026-12-16">16 dic</time><p>Revisión D. USB-C con los datos aislados, el interruptor CÀRREGA / DADES y el cargador de la batería en la misma placa.</p></li>
       <li><time datetime="2026-12-17">17 dic</time><p>Cambiamos el convertidor aislado, que costaba entre 25 y 30 € y había que soldar a mano, por uno de poco más de 1 € que monta la fábrica. A cambio, la batería no se carga nunca con alguien conectado.</p></li>
       <li><time datetime="2026-12-19">19 dic</time><p>Cabeza fantasma C, montada por la fábrica y con prueba automática. Pasamos toda la serigrafía al catalán y le ponemos dibujos.</p></li>
+      <li><time datetime="2026-12-22">22 dic</time><p>Repasamos el diseño entero antes de encargarlo. Ensanchamos las pistas de la alimentación y bajamos la carga de la batería a 147&nbsp;mA, para no pasarnos de lo que aguanta el interruptor.</p></li>
+      <li><time datetime="2026-12-23">23 dic</time><p>Programa para los ensayos de habla imaginada. Enseña cada palabra a pantalla completa y marca en la grabación cuándo ha salido. De momento solo lo hemos probado con una placa simulada.</p></li>
+      <li><time datetime="2026-12-25">25 dic</time><p>Encargamos las tres primeras placas y la cabeza fantasma. También cambiamos la LiPo por una celda 18650: pesa más del doble, pero según los cálculos aguanta entre 12 y 17 horas, no entre 8 y 11.</p></li>
+      <li><time datetime="2026-12-26">26 dic</time><p>Compramos cien electrodos de copa, para tres personas. Las placas y los electrodos deberían llegar en enero.</p></li>
     </ol>
   </div>
 </section>
@@ -157,7 +161,7 @@
     <div>
       <h2>Lo siguiente</h2>
       <ul class="next">
-        <li>Fabricar las tres primeras placas y medirlas en banco con la cabeza fantasma.</li>
+        <li>Medir en banco las tres primeras placas con la cabeza fantasma, en cuanto lleguen.</li>
         <li>La prueba del cursor, con los resultados publicados.</li>
         <li>Publicar los esquemas, el firmware, el software y la guía de montaje con licencias abiertas, para que cualquier fábrica de placas pueda hacerla sin pasar por nosotros.</li>
         <li>Con un laboratorio y con aprobación ética, grabar datos de habla imaginada en castellano y catalán. Cada voluntario decidirá si sus datos se publican y cómo.</li>
@@ -188,7 +192,7 @@
   <div class="wrap">
     <span>© 2026 Dolmen Core, S.L. · Barcelona</span>
     <span><a href="aviso-legal.html">Aviso legal y privacidad</a> · Esta web no usa cookies</span>
-    <span class="sign">fet amb ♥ per 4 Gatitos</span>
+    <span class="sign">4 Gatitos</span>
   </div>
 </footer>
 </body>
